@@ -243,3 +243,161 @@
 
 </body>
 </html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>LiwusOS — Technical Overview</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="LiwusOS — sistema operacional from-scratch. Kernel em C/Assembly, LGX (Liwus Graphics eXtension), SDK e ferramentas.">
+  <style>
+    :root{
+      --bg:#0b1220; --card:#0f1724; --accent:#56b6f7; --muted:#98a2b3; --text:#e6eef6;
+    }
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif;background:linear-gradient(180deg,#051021,#0b1220);color:var(--text);line-height:1.45}
+    header{padding:48px 20px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.03)}
+    h1{font-size:2.4rem;margin:.1rem 0}
+    p.lead{color:var(--muted);max-width:900px;margin:0.25rem auto 0;font-size:1rem}
+    main{max-width:1100px;margin:28px auto;padding:0 20px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    .card{background:var(--card);border-radius:12px;padding:20px;border:1px solid rgba(255,255,255,0.03)}
+    pre{background:#08101b;padding:12px;border-radius:8px;overflow:auto;font-family:monospace;font-size:0.9rem}
+    code{background:#07101a;padding:2px 6px;border-radius:6px;color:#aee8ff}
+    .small{font-size:0.9rem;color:var(--muted)}
+    a.btn{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#1c7ed6);color:#021024;text-decoration:none;font-weight:700}
+    footer{margin:28px auto;text-align:center;color:var(--muted);font-size:0.9rem}
+    .repo-tree{font-size:0.95rem}
+    .tech-list li{margin:.25rem 0}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .pill{background:#081426;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.03);font-weight:600}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>LiwusOS — Technical Overview</h1>
+    <p class="lead">
+      Projeto from-scratch: kernel próprio com foco em privacidade estrutural, segurança e arquitetura experimental. Esta página é voltada a desenvolvedores e colaboradores técnicos.
+    </p>
+    <div style="margin-top:12px" class="meta">
+      <span class="pill">Linguagens: C · Assembly · Makefile</span>
+      <a class="btn" href="https://github.com/rancidavi-dotcom/LiwusOS" target="_blank" rel="noopener">Abrir repositório</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section class="card">
+        <h2>1. Visão geral do repositório</h2>
+        <p class="small">
+          Eu conferi a árvore do repo e os principais diretórios — consulte o repositório para o código fonte. (ver fonte do repositório). :contentReference[oaicite:3]{index=3}
+        </p>
+
+        <div class="repo-tree">
+          <strong>Estrutura observada (resumida):</strong>
+          <ul class="small">
+            <li><code>src/</code> — código-fonte do kernel e módulos. :contentReference[oaicite:4]{index=4}</li>
+            <li><code>sdk/</code> — ferramentas e headers para devs.</li>
+            <li><code>apps/</code> — aplicações exemplo (ex: hello).</li>
+            <li><code>include/</code> — headers públicos e interfaces.</li>
+            <li><code>assets/</code> — recursos (imagens, fontes, documentação leve).</li>
+            <li><code>Makefile</code> — build system na raiz; leia targets com <code>make -n</code>. :contentReference[oaicite:5]{index=5}</li>
+            <li><code>LGX</code> — Liwus Graphics eXtension (extensão gráfica proprietária presente no repo).</li>
+          </ul>
+        </div>
+
+        <h3 style="margin-top:12px">Roteiro técnico curto</h3>
+        <ol class="small">
+          <li>Estude <code>Makefile</code> e os headers em <code>include/</code> para entender as flags de compilação e toolchain. :contentReference[oaicite:6]{index=6}</li>
+          <li>Abra <code>src/</code> para localizar entrypoint do kernel (procure símbolos como <code>_start</code>, <code>kmain</code> ou inicialização do linker script).</li>
+          <li>Analise a extensão gráfica LGX (documente chamadas e framebuffer API).</li>
+        </ol>
+      </section>
+
+      <aside class="card">
+        <h3>Resumo rápido</h3>
+        <p class="small">Commits recentes: histórico curto (≈5 commits visíveis na interface), projeto ativo. :contentReference[oaicite:7]{index=7}</p>
+        <p class="small">Linguagens principais detectadas: C (predominante) e Assembly. :contentReference[oaicite:8]{index=8}</p>
+
+        <h4 style="margin-top:12px">Colaboração</h4>
+        <p class="small">Colaborador indicado no repo: <strong>Ilx159</strong>. Créditos no rodapé. </p>
+      </aside>
+
+    </div>
+
+    <section class="card" style="margin-top:20px">
+      <h2>2. Instruções de build & dev (seguras)</h2>
+      <p class="small">
+        As instruções abaixo são genéricas e seguras: sempre confira o <code>Makefile</code> da raiz antes de executar comandos. A ideia é guiar novos contribuidores de forma a evitar suposições perigosas.
+      </p>
+
+      <pre><code># clonando
+git clone https://github.com/rancidavi-dotcom/LiwusOS.git
+cd LiwusOS
+
+# inspecione targets sem executar (recomendado)
+make -n
+
+# build normal (se existir target padrão)
+make
+
+# examinar artefatos (obj/elf/iso) gerados em /repo ou diretórios listados no Makefile
+ls -la repo || ls -la build || ls -la out</code></pre>
+
+      <p class="small">
+        Para testes em máquina virtual recomendo usar QEMU localmente; crie um target de teste ou adapte o <code>Makefile</code> para exportar um kernel.img e iniciar QEMU:
+      </p>
+
+      <pre><code># exemplo genérico
+qemu-system-x86_64 -kernel repo/kernel.bin -m 512 -nographic</code></pre>
+
+      <p class="small">(Não substitua comandos do Makefile — confira nomes de targets e artefatos no seu repo antes de rodar.) :contentReference[oaicite:9]{index=9}</p>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <h2>3. Arquitetura do kernel — proposta de leitura técnica</h2>
+
+      <p class="small">
+        A partir da estrutura observada, recomendações técnicas e pontos a documentar no repo:
+      </p>
+
+      <ul class="tech-list small">
+        <li><strong>Entrypoint e linker script:</strong> documente onde o linker coloca o símbolo de reset e quais seções (.text/.rodata/.data/.bss) são usadas — isso facilita portar para outros toolchains.</li>
+        <li><strong>Gerência de memória:</strong> descreva o modelo (paging 4-level, identity mapping inicial, mapa de físico -> virtual) e os tamanhos de página esperados.</li>
+        <li><strong>PLT/Traps/IDT:</strong> detalhe onde as rotinas de interrupção e IRQ são registradas; mantenha um arquivo de referência em <code>include/irq.h</code> ou equivalente.</li>
+        <li><strong>Drivers mínimos:</strong> lista de drivers essenciais (console serial, timer PIT/APIC, controlador de interrupção, driver VGA/framebuffer para LGX).</li>
+        <li><strong>LGX — Liwus Graphics eXtension:</strong> documentar API, formato de framebuffer, modos suportados e como carregar fontes/tiles. Coloque exemplos de renderização em <code>apps/</code>.</li>
+      </ul>
+
+      <p class="small" style="margin-top:8px">
+        Essas notas funcionam como uma checklist técnica que pode (e deveria) virar parte do README técnico do repo.
+      </p>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <h2>4. SDK, apps e testes</h2>
+      <p class="small">
+        - <code>sdk/</code> deve conter headers e scripts de build para aplicações que executam sobre o kernel.  
+        - <code>apps/hello</code> é ótimo como sanity check; adicione testes automatizados (um target <code>make test</code>) se possível.  
+        - Forneça um exemplo mínimo de syscall e um small userland para demonstrar contexto de execução e interfaces.
+      </p>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <h2>5. Como você pode melhorar a página (opções)</h2>
+      <ol class="small">
+        <li>Adicionar badges dinâmicos: build status (Actions), tamanho do repo, últimos commits.</li>
+        <li>Incluir um <code>/docs/</code> com: diagramas (kernel map), linker script explicado, e um roadmap dev.</li>
+        <li>Documentar a API LGX com exemplos (em C) e um pequeno demo em <code>apps/</code>.</li>
+        <li>Automatizar a build de imagens QEMU via GitHub Actions para CI (target: qemu-run em runner). </li>
+      </ol>
+    </section>
+
+    <footer style="margin-top:22px" class="card">
+      <p style="margin:0"><strong>Créditos:</strong> rancidavi-dotcom (autor) · Ilx159 (colaborador). </p>
+      <p class="small" style="margin-top:6px">Visão do repositório e estatísticas extraídas da interface do GitHub (lista de arquivos e linguagens). :contentReference[oaicite:10]{index=10}</p>
+      <p style="margin-top:10px" class="small">© 2026 — LiwusOS</p>
+    </footer>
+
+  </main>
+</body>
+</html>
