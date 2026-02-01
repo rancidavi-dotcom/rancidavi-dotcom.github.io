@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>LiwusOS — Sistema Operacional From Scratch</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121824;
+      --accent: #4fc3f7;
+      --text: #eaeef5;
+      --muted: #9aa4b2;
+      --danger: #ff5252;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 600px at 20% -10%, #142036, var(--bg));
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0d1526, #0b0f14);
+      border-bottom: 1px solid #1f2a44;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      color: var(--muted);
+      max-width: 800px;
+      margin: 15px auto 0;
+      font-size: 1.1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(79,195,247,0.15);
+      color: var(--accent);
+      border: 1px solid rgba(79,195,247,0.4);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid #1f2a44;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: var(--accent);
+      font-size: 1.4rem;
+    }
+
+    .card ul {
+      padding-left: 18px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .cta {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4fc3f7, #1e88e5);
+      color: #041018;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 8px 20px rgba(79,195,247,0.35);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(79,195,247,0.5);
+    }
+
+    footer {
+      border-top: 1px solid #1f2a44;
+      background: #0a0e15;
+      padding: 30px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .contributors span {
+      display: inline-block;
+      margin: 4px 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #0e1524;
+      border: 1px solid #24304f;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .warning {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    code {
+      background: #0b1220;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid #1f2a44;
+      color: #b6e3ff;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>LiwusOS</h1>
+  <p>
+    Sistema Operacional <strong>from scratch</strong>, focado em aprendizado profundo de sistemas,
+    kernel, bootloader, drivers e arquitetura de baixo nível.
+  </p>
+  <div class="badge">Kernel & OS Development</div>
+</header>
+
+<main>
+
+  <section class="grid">
+
+    <div class="card">
+      <h2>📌 Sobre o Projeto</h2>
+      <p>
+        O <strong>LiwusOS</strong> é um sistema operacional desenvolvido do zero, com o objetivo de:
+      </p>
+      <ul>
+        <li>Entender profundamente como um OS funciona</li>
+        <li>Implementar kernel, boot, drivers e userland manualmente</li>
+        <li>Explorar arquitetura, memória, multitarefa e I/O</li>
+        <li>Criar uma base educacional e experimental</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>⚙️ Tecnologias & Foco</h2>
+      <ul>
+        <li>Linguagens: <strong>C</strong> e <strong>Assembly</strong></li>
+        <li>Bootloader (ex: GRUB ou próprio)</li>
+        <li>Kernel monolítico / experimental</li>
+        <li>Gerenciamento de memória</li>
+        <li>Interrupções e drivers básicos</li>
+        <li>Framebuffer / saída gráfica básica</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🎯 Objetivos</h2>
+      <ul>
+        <li>Aprendizado real de engenharia de sistemas</li>
+        <li>Base para estudos avançados em SO</li>
+        <li>Projeto open-source para colaboração</li>
+        <li>Documentar cada etapa do desenvolvimento</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>👥 Colaboradores</h2>
+      <div class="contributors">
+        <span>rancidavi-dotcom (Criador)</span>
+        <span>Ilx159 (Colaborador)</span>
+      </div>
+      <p style="margin-top: 10px;">
+        Contribuições são bem-vindas via Issues e Pull Requests.
+      </p>
+    </div>
+
+  </section>
+
+  <div class="cta">
+    <a class="btn" href="https://github.com/rancidavi-dotcom/LiwusOS" target="_blank">
+      Ver Repositório no GitHub
+    </a>
+  </div>
+
+  <div class="card" style="margin-top: 40px;">
+    <h2>⚠️ Aviso Importante</h2>
+    <p class="warning">
+      Este projeto é experimental e educacional. Não é destinado para uso em produção.
+    </p>
+    <p>
+      O foco principal é aprendizado profundo de sistemas operacionais, não estabilidade ou segurança.
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  <p>
+    © 2026 — LiwusOS Project<br>
+    Desenvolvido por rancidavi-dotcom com colaboração de Ilx159
+  </p>
+  <p>
+    Repositório: <code>github.com/rancidavi-dotcom/LiwusOS</code>
+  </p>
+</footer>
+
+</body>
+</html>
